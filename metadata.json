@@ -1,0 +1,8 @@
+{
+  "name": "GURU-SIMPEL",
+  "description": "Sistem Manajemen Pembelajaran Guru terintegrasi mencakup manajemen nilai, absensi harian, laporan otomatis, dashboard siswa/orang tua, dan modul AI untuk modul ajar serta bank soal dengab pendekatan Deep Learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

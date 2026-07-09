@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student user details and school state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nama": { "type": "string" },
+        "nis": { "type": "string" },
+        "kelas": { "type": "string" },
+        "jurusan": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "sppStatus": { "type": "string", "enum": ["Lunas", "Belum Bayar"] },
+        "sppAmount": { "type": "number" },
+        "ranking": { "type": "integer" },
+        "achievements": { "type": "string" }
+      },
+      "required": ["nama", "nis", "kelas", "jurusan", "username", "password"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Subject Teacher details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nama": { "type": "string" },
+        "mataPelajaran": { "type": "string" },
+        "jadwalMengajar": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" }
+      },
+      "required": ["nama", "mataPelajaran", "jadwalMengajar", "username", "password"]
+    },
+    "Homeroom": {
+      "title": "Homeroom",
+      "description": "Wali Kelas data mapped by Class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "namaWali": { "type": "string" },
+        "kelas": { "type": "string" }
+      },
+      "required": ["namaWali", "kelas"]
+    },
+    "BK": {
+      "title": "BK",
+      "description": "Counselling representative mapped to a class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "namaBK": { "type": "string" },
+        "kelas": { "type": "string" }
+      },
+      "required": ["namaBK", "kelas"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance details logs for students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "kelas": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpa", "Terlambat"] },
+        "teacherName": { "type": "string" },
+        "type": { "type": "string", "enum": ["Guru Mapel", "Guru Piket"] }
+      },
+      "required": ["studentId", "studentName", "kelas", "date", "status"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Student subject grade logs including UTS and UAS/ASAJ",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "harian": { "type": "string" },
+        "mingguan": { "type": "string" },
+        "uts": { "type": "number" },
+        "uas": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["studentId", "studentName", "subject"]
+    },
+    "BKProblem": {
+      "title": "BKProblem",
+      "description": "Counseling complaints and records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "kelas": { "type": "string" },
+        "jurusan": { "type": "string" },
+        "problemDescription": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["studentId", "studentName", "kelas", "problemDescription"]
+    },
+    "PicketRecord": {
+      "title": "PicketRecord",
+      "description": "Daily logs filled by the picket teacher",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string", "enum": ["teacher_absence", "student_picket_attendance", "teacher_task"] },
+        "data": { "type": "string" }
+      },
+      "required": ["date", "type", "data"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Direct school broad announcements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["title", "content", "date"]
+    }
+  },
+  "firestore": {
+    "/students": {
+      "schema": "Student",
+      "description": "Store all student details/users"
+    },
+    "/teachers": {
+      "schema": "Teacher",
+      "description": "Store subject teachers"
+    },
+    "/homerooms": {
+      "schema": "Homeroom",
+      "description": "Store homeroom list"
+    },
+    "/bks": {
+      "schema": "BK",
+      "description": "Store counseling assignments"
+    },
+    "/attendances": {
+      "schema": "Attendance",
+      "description": "Daily student attendances"
+    },
+    "/grades": {
+      "schema": "Grade",
+      "description": "Store grades across semesters and subjects"
+    },
+    "/bk_problems": {
+      "schema": "BKProblem",
+      "description": "Problems annotated by counseling teachers"
+    },
+    "/picket_records": {
+      "schema": "PicketRecord",
+      "description": "Picket teacher absence data, student tardiness, and task instructions"
+    },
+    "/announcements": {
+      "schema": "Announcement",
+      "description": "School wide bulletin announcements for students"
+    }
+  }
+}
